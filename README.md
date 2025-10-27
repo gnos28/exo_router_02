@@ -1,16 +1,38 @@
-# React + Vite
+# Exercice React Router
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Le but de cet exercice est de mettre en place la navigation d'une petite application de e-commerce en utilisant React Router.
 
-Currently, two official plugins are available:
+## Instructions
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1.  **Installer React Router**
+    *   Ajoutez `react-router-dom` aux dépendances du projet.
 
-## React Compiler
+2.  **Créer les pages**
+    *   Créez un dossier `src/pages` pour y mettre les composants de chaque page.
+    *   Créez les composants suivants :
+        *   `HomePage.jsx` : Une page d'accueil simple.
+        *   `ProductsPage.jsx` : Une page qui affiche la liste des produits.
+        *   `ProductDetailsPage.jsx` : Une page qui affiche les détails d'un produit.
+        *   `NotFoundPage.jsx` : Une page 404.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3.  **Utiliser l'API Fake Store**
+    *   Dans `ProductsPage.jsx`, utilisez `fetch` pour récupérer la liste des produits depuis l'API Fake Store : `https://fakestoreapi.com/products`
+    *   Affichez les produits sous forme de liste ou de grille. Chaque produit doit être un lien vers la page de détails du produit.
+    *   Dans `ProductDetailsPage.jsx`, utilisez `fetch` pour récupérer les informations d'un seul produit en utilisant l'ID du produit dans l'URL : `https://fakestoreapi.com/products/:id`
 
-## Expanding the ESLint configuration
+4.  **Configurer les routes**
+    *   Dans `App.jsx`, mettez en place le routing de l'application.
+    *   La route `/` doit afficher `HomePage`.
+    *   La route `/products` doit afficher `ProductsPage`.
+    *   La route `/products/:id` doit afficher `ProductDetailsPage`.
+    *   Toutes les autres routes doivent afficher `NotFoundPage`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+5.  **Créer un menu de navigation**
+    *   Créez un composant `Header.jsx` dans un dossier `src/components`.
+    *   Dans ce composant, ajoutez des liens de navigation vers la page d'accueil et la page des produits.
+    *   Affichez ce `Header` sur toutes les pages de l'application.
+
+## Bonus
+
+*   Ajoutez un état de chargement ("loading") pendant que les produits sont récupérés depuis l'API.
+*   Améliorez le style de l'application avec CSS.
